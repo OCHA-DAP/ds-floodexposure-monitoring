@@ -61,10 +61,12 @@ variables:
   policy_id: "0017962FF5D1E3B9"
   apply_policy_default_values: true
 
-# Pinned to requirements.txt where the repo pins. numpy/pandas are left to the
-# Databricks runtime to avoid fighting its core scientific stack.
+# Pinned to requirements.txt where the repo pins. numpy is left to the
+# Databricks runtime. pandas is pinned: pandas 3.x on the cluster does not
+# accept the SQLAlchemy 2.0.36 engine in read_sql (job failing since 2026-12-03).
 .libs: &libs
   - pypi: { package: "ocha-stratus==0.1.2" }
+  - pypi: { package: "pandas==2.2.3" }
   - pypi: { package: "azure-storage-blob==12.22.0" }
   - pypi: { package: "geopandas==1.0.1" }
   - pypi: { package: "xarray==2024.7.0" }
